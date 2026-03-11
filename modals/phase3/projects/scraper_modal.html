@@ -1,0 +1,63 @@
+<div class="modal fade" id="scraperModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-spider text-danger"></i> Web Scraper (BeautifulSoup)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Project Overview</h4>
+                <p>Web Scraping ka matlab hai kisi website se automatically data (jaise text ya images) nikalna. Is project me hum internet ki ek famous practice website (<em>quotes.toscrape.com</em>) par jayenge, wahan ka poora HTML code padhenge, aur usme se saare famous Quotes aur unke Authors ka naam nikal kar print karenge.</p>
+                
+                <h5 class="text-danger fw-bold mt-4">1. Folder Structure:</h5>
+                <div class="bg-light p-3 rounded border border-secondary font-monospace text-dark mb-4" style="font-size: 0.9rem;">
+                    /my_scraper<br>
+                    &nbsp;&nbsp;└── scraper.py
+                </div>
+
+                <h5 class="text-danger fw-bold">2. Python Code (<code>scraper.py</code>):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace text-light mb-4" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-primary">import</span> requests<br>
+                    <span class="text-primary">from</span> bs4 <span class="text-primary">import</span> BeautifulSoup<br><br>
+
+                    <span class="text-secondary"># URL jahan se data nikalna hai</span><br>
+                    url = <span class="text-success">"http://quotes.toscrape.com/"</span><br><br>
+
+                    <span class="text-info">print</span>(<span class="text-success">f"Fetching data from {url} ...\n"</span>)<br><br>
+
+                    <span class="text-secondary"># Website ka poora HTML code download karna</span><br>
+                    response = requests.<span class="text-info">get</span>(url)<br><br>
+
+                    <span class="text-secondary"># Agar status code 200 hai, matlab website open ho gayi</span><br>
+                    <span class="text-primary">if</span> response.status_code == <span class="text-warning">200</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># HTML ko BeautifulSoup me dalna taaki wo ise padh sake</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;soup = <span class="text-info">BeautifulSoup</span>(response.text, <span class="text-success">'html.parser'</span>)<br><br>
+                    
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># Saare 'div' elements dhundho jinki class 'quote' hai</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;quotes_list = soup.<span class="text-info">find_all</span>(<span class="text-success">'div'</span>, class_=<span class="text-success">'quote'</span>)<br><br>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># Ek-ek karke quote aur author nikalna</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">for</span> item <span class="text-primary">in</span> quotes_list:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># Quote ka text 'span' tag me class 'text' ke andar hai</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = item.<span class="text-info">find</span>(<span class="text-success">'span'</span>, class_=<span class="text-success">'text'</span>).text<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># Author ka naam 'small' tag me class 'author' ke andar hai</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;author = item.<span class="text-info">find</span>(<span class="text-success">'small'</span>, class_=<span class="text-success">'author'</span>).text<br><br>
+                    
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Quote: {text}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Author: - {author}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"-" * 50</span>)<br>
+                    <span class="text-primary">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-danger">"Website error! Data fetch nahi hua."</span>)
+                </div>
+
+                <h5 class="text-danger fw-bold">3. How to Run?</h5>
+                <ol class="text-dark">
+                    <li>Terminal me chalayein: <code>pip install requests beautifulsoup4</code></li>
+                    <li>Code ko <code>scraper.py</code> ke naam se save karein.</li>
+                    <li>Terminal me chalayein: <code>python scraper.py</code></li>
+                    <li>Aapko terminal me Albert Einstein, Albert Camus jese famous logon ke quotes print hote hue dikhenge!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>

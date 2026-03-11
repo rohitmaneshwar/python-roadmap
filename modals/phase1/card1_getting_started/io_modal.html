@@ -1,0 +1,40 @@
+<div class="modal fade" id="ioModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger">
+                <h5 class="modal-title text-danger"><i class="fa-solid fa-keyboard"></i> print() & input() Methods</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                
+                <h4 class="text-gradient mb-3">1. Outputting Data: print()</h4>
+                <p>Screen par kuch bhi dikhane ke liye hum <code>print()</code> function ka use karte hain. Nayi technique ke hisab se <strong>f-strings (Formatted Strings)</strong> sabse best tareeka hai variables ko print karne ka.</p>
+                
+                <div class="bg-dark p-3 rounded border border-secondary mb-4 font-monospace" style="font-size: 0.9rem;">
+                    age = <span class="text-warning">25</span><br>
+                    <span class="text-secondary"># f-string ka use (string ke aage 'f' lagana padta hai)</span><br>
+                    <span class="text-info">print</span>(<span class="text-success">f"Meri umar {age} saal hai."</span>)<br>
+                    <br>
+                    <span class="text-secondary">Output: Meri umar 25 saal hai.</span>
+                </div>
+
+                <hr class="border-secondary mb-4">
+
+                <h4 class="text-danger mb-3">2. Taking User Input: input()</h4>
+                <p>User se keyboard se data lene ke liye <code>input()</code> use hota hai. <strong>Dhyan rakhein:</strong> input() hamesha data ko String (Text) format mein hi leta hai. Agar aapko number chahiye, to use <code>int()</code> me badalna padega.</p>
+                
+                <div class="bg-dark p-3 rounded border border-secondary mb-4 font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># Basic Input Program</span><br>
+                    name = <span class="text-info">input</span>(<span class="text-success">"Aapka naam kya hai? "</span>)<br>
+                    <br>
+                    <span class="text-secondary"># Number input lena (String ko Integer mein badalna)</span><br>
+                    birth_year = <span class="text-info">int</span>(<span class="text-info">input</span>(<span class="text-success">"Birth year daliye: "</span>))<br>
+                    current_age = <span class="text-warning">2026</span> - birth_year<br>
+                    <br>
+                    <span class="text-info">print</span>(<span class="text-success">f"Hello {name}, aap {current_age} saal ke ho!"</span>)
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>

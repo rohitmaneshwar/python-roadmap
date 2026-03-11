@@ -1,0 +1,38 @@
+<div class="modal fade" id="fileIoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-primary">
+                <h5 class="modal-title text-primary"><i class="fa-solid fa-file-lines"></i> Reading & Writing Files</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Data ko Save aur Read Karna</h4>
+                <p>Python mein files ke saath kaam karna bahut aasan hai. Iske liye built-in <code>open()</code> function ka use hota hai. File open karte waqt hume "Mode" batana padta hai:</p>
+                <ul>
+                    <li><code>'r'</code> : Read (Padhne ke liye - default)</li>
+                    <li><code>'w'</code> : Write (Naya likhne ke liye, purana delete ho jayega)</li>
+                    <li><code>'a'</code> : Append (Purane data ke aage naya data jodne ke liye)</li>
+                </ul>
+                
+                <h5 class="text-primary mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># 1. File me Likhna (Write Mode)</span><br>
+                    file = <span class="text-info">open</span>(<span class="text-success">"data.txt"</span>, <span class="text-success">"w"</span>)<br>
+                    file.<span class="text-info">write</span>(<span class="text-success">"Hello Python Developers!\n"</span>)<br>
+                    file.<span class="text-info">close</span>() <span class="text-secondary"># File ko close karna bahut zaroori hai!</span><br><br>
+
+                    <span class="text-secondary"># 2. File me Append karna (Bina purana mitaye)</span><br>
+                    file = <span class="text-info">open</span>(<span class="text-success">"data.txt"</span>, <span class="text-success">"a"</span>)<br>
+                    file.<span class="text-info">write</span>(<span class="text-success">"Ye nayi line hai."</span>)<br>
+                    file.<span class="text-info">close</span>()<br><br>
+
+                    <span class="text-secondary"># 3. File ko Padhna (Read Mode)</span><br>
+                    file = <span class="text-info">open</span>(<span class="text-success">"data.txt"</span>, <span class="text-success">"r"</span>)<br>
+                    content = file.<span class="text-info">read</span>()<br>
+                    <span class="text-info">print</span>(content)<br>
+                    file.<span class="text-info">close</span>()
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

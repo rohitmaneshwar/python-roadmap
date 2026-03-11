@@ -1,0 +1,37 @@
+<div class="modal fade" id="generatorsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-bolt text-danger"></i> Generators & yield</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Memory Bachane Ka Tareeka</h4>
+                <p>Normal functions jab list return karte hain, to wo poori list RAM memory me load ho jati hai (jo bade data me computer ko hang kar sakti hai). Generator <code>yield</code> keyword ka use karta hai aur ek-ek karke value bhejta hai, jisse memory almost bachti hai.</p>
+                
+                
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">def</span> <span class="text-info">number_generator</span>(max_limit):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;num = <span class="text-warning">1</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">while</span> num <= max_limit:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">yield</span> num <span class="text-secondary"># Yahan rukega aur value bhejega, next time yahin se shuru hoga</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;num += <span class="text-warning">1</span><br><br>
+
+                    <span class="text-secondary"># Generator object banana</span><br>
+                    my_gen = <span class="text-info">number_generator</span>(<span class="text-warning">3</span>)<br><br>
+
+                    <span class="text-info">print</span>(<span class="text-info">next</span>(my_gen)) <span class="text-secondary"># Output: 1</span><br>
+                    <span class="text-info">print</span>(<span class="text-info">next</span>(my_gen)) <span class="text-secondary"># Output: 2</span><br>
+                    <span class="text-info">print</span>(<span class="text-info">next</span>(my_gen)) <span class="text-secondary"># Output: 3</span><br>
+                    <span class="text-secondary"># print(next(my_gen)) <-- Ab chalayenge to StopIteration Error aayega</span><br><br>
+
+                    <span class="text-secondary"># As a Loop (Sabse common tarika)</span><br>
+                    <span class="text-primary">for</span> val <span class="text-primary">in</span> <span class="text-info">number_generator</span>(<span class="text-warning">5</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(val)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

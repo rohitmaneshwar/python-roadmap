@@ -1,0 +1,39 @@
+<div class="modal fade" id="calculatorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-success">
+                <h5 class="modal-title text-success"><i class="fa-solid fa-calculator"></i> Simple Calculator</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Project Overview</h4>
+                <p>Ek basic calculator jo Addition, Subtraction, Multiplication, aur Division karta hai. Ye project aapko <strong>Functions (<code>def</code>)</strong> sikhane ke liye best hai.</p>
+                
+                <h5 class="text-success mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-secondary"># Calculator Functions</span><br>
+                    <span class="text-primary">def</span> <span class="text-info">add</span>(x, y): <span class="text-primary">return</span> x + y<br>
+                    <span class="text-primary">def</span> <span class="text-info">subtract</span>(x, y): <span class="text-primary">return</span> x - y<br>
+                    <span class="text-primary">def</span> <span class="text-info">multiply</span>(x, y): <span class="text-primary">return</span> x * y<br>
+                    <span class="text-primary">def</span> <span class="text-info">divide</span>(x, y): <span class="text-primary">return</span> x / y <span class="text-primary">if</span> y != <span class="text-warning">0</span> <span class="text-primary">else</span> <span class="text-success">"Error! Div by zero."</span><br><br>
+
+                    <span class="text-info">print</span>(<span class="text-success">"Select operation:"</span>)<br>
+                    <span class="text-info">print</span>(<span class="text-success">"1. Add  2. Subtract  3. Multiply  4. Divide"</span>)<br><br>
+
+                    choice = <span class="text-info">input</span>(<span class="text-success">"Enter choice(1/2/3/4): "</span>)<br><br>
+
+                    <span class="text-primary">if</span> choice <span class="text-primary">in</span> (<span class="text-success">'1'</span>, <span class="text-success">'2'</span>, <span class="text-success">'3'</span>, <span class="text-success">'4'</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;num1 = <span class="text-info">float</span>(<span class="text-info">input</span>(<span class="text-success">"Enter first number: "</span>))<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;num2 = <span class="text-info">float</span>(<span class="text-info">input</span>(<span class="text-success">"Enter second number: "</span>))<br><br>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> choice == <span class="text-success">'1'</span>: <span class="text-info">print</span>(<span class="text-success">f"Result: {add(num1, num2)}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> choice == <span class="text-success">'2'</span>: <span class="text-info">print</span>(<span class="text-success">f"Result: {subtract(num1, num2)}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> choice == <span class="text-success">'3'</span>: <span class="text-info">print</span>(<span class="text-success">f"Result: {multiply(num1, num2)}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> choice == <span class="text-success">'4'</span>: <span class="text-info">print</span>(<span class="text-success">f"Result: {divide(num1, num2)}"</span>)<br>
+                    <span class="text-primary">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Invalid Input"</span>)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="modal fade" id="jsonModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-info">
+                <h5 class="modal-title text-info"><i class="fa-solid fa-brackets-curly"></i> Working with JSON APIs</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Internet Ki Language</h4>
+                <p>Internet par jab do applications (jaise aapki app aur ek server) aapas me data exchange karte hain, to wo mostly <strong>JSON (JavaScript Object Notation)</strong> format me karte hain. Ye bilkul Python ki Dictionary jaisa dikhta hai.</p>
+                
+                
+
+                <h5 class="text-info mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">import</span> json<br><br>
+
+                    <span class="text-secondary"># 1. JSON String (Internet se aaya hua data)</span><br>
+                    json_data = <span class="text-success">'{"name": "Virat", "score": 100, "city": "Delhi"}'</span><br><br>
+
+                    <span class="text-secondary"># json.loads() -> String ko Python Dictionary me badalta hai</span><br>
+                    player_dict = json.<span class="text-info">loads</span>(json_data)<br>
+                    <span class="text-info">print</span>(player_dict[<span class="text-success">"name"</span>]) <span class="text-secondary"># Output: Virat</span><br><br>
+
+                    <span class="text-secondary"># 2. Python Dictionary ko wapas JSON me badalna (Server ko bhejne ke liye)</span><br>
+                    my_car = {<span class="text-success">"brand"</span>: <span class="text-success">"Tata"</span>, <span class="text-success">"model"</span>: <span class="text-success">"Nexon"</span>}<br>
+                    
+                    <span class="text-secondary"># json.dumps() -> Dictionary ko JSON String banata hai</span><br>
+                    car_json = json.<span class="text-info">dumps</span>(my_car)<br>
+                    <span class="text-info">print</span>(car_json) <span class="text-secondary"># Output: {"brand": "Tata", "model": "Nexon"}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

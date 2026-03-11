@@ -1,0 +1,30 @@
+<div class="modal fade" id="castingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-warning">
+                <h5 class="modal-title text-warning"><i class="fa-solid fa-exchange-alt"></i> Type Casting in Python</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Ek Type ko Dusre mein Badalna</h4>
+                <p>Kai baar humein text ko number mein, ya number ko text mein badalna padta hai (jaise user se <code>input()</code> lene ke baad). Is process ko Type Casting kehte hain.</p>
+                
+                <div class="bg-dark p-3 rounded border border-secondary mb-4 font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># 1. String to Integer</span><br>
+                    price_str = <span class="text-success">"500"</span><br>
+                    price_int = <span class="text-info">int</span>(price_str)<br>
+                    <span class="text-info">print</span>(price_int + <span class="text-warning">50</span>) <span class="text-secondary"># Output: 550</span><br><br>
+
+                    <span class="text-secondary"># 2. Integer to String</span><br>
+                    score = <span class="text-warning">99</span><br>
+                    message = <span class="text-success">"My score is "</span> + <span class="text-info">str</span>(score) <span class="text-secondary"># str() lagana zaroori hai</span><br>
+                    <span class="text-info">print</span>(message)<br><br>
+
+                    <span class="text-secondary"># 3. Integer to Float</span><br>
+                    cgpa = <span class="text-info">float</span>(<span class="text-warning">9</span>)<br>
+                    <span class="text-info">print</span>(cgpa) <span class="text-secondary"># Output: 9.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

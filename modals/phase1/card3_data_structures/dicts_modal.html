@@ -1,0 +1,36 @@
+<div class="modal fade" id="dictsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-warning">
+                <h5 class="modal-title text-warning"><i class="fa-solid fa-book-open"></i> Python Dictionaries {}</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Dictionaries: Key-Value Pairs</h4>
+                <p>Jaise real dictionary mein ek "Word" hota hai aur uska "Meaning" hota hai, waise hi Python dictionary mein ek <strong>Key</strong> hoti hai aur uski ek <strong>Value</strong> hoti hai. Inme data bahut fast search hota hai. JSON format lagbhag dictionary jaisa hi dikhta hai.</p>
+
+                
+
+                <div class="bg-dark p-3 rounded border border-secondary mb-4 font-monospace" style="font-size: 0.9rem;">
+                    student = {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-success">"name"</span>: <span class="text-success">"Rohit"</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-success">"age"</span>: <span class="text-warning">21</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-success">"course"</span>: <span class="text-success">"Python"</span><br>
+                    }<br><br>
+
+                    <span class="text-secondary"># Value Access Karna (Key ke through)</span><br>
+                    <span class="text-info">print</span>(student[<span class="text-success">"name"</span>])  <span class="text-secondary"># Output: Rohit</span><br>
+                    <span class="text-info">print</span>(student.<span class="text-info">get</span>(<span class="text-success">"age"</span>))  <span class="text-secondary"># Safe way to access: 21</span><br><br>
+
+                    <span class="text-secondary"># Update ya Naya Add Karna</span><br>
+                    student[<span class="text-success">"age"</span>] = <span class="text-warning">22</span>    <span class="text-secondary"># Update karega</span><br>
+                    student[<span class="text-success">"city"</span>] = <span class="text-success">"Delhi"</span> <span class="text-secondary"># Nayi key-value jod dega</span><br><br>
+
+                    <span class="text-secondary"># Keys aur Values alag nikalna</span><br>
+                    <span class="text-info">print</span>(student.<span class="text-info">keys</span>())   <span class="text-secondary"># dict_keys(['name', 'age', 'course', 'city'])</span><br>
+                    <span class="text-info">print</span>(student.<span class="text-info">values</span>()) <span class="text-secondary"># dict_values(['Rohit', 22, 'Python', 'Delhi'])</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

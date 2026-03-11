@@ -1,0 +1,33 @@
+<div class="modal fade" id="builtInModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-primary">
+                <h5 class="modal-title text-primary"><i class="fa-solid fa-toolbox"></i> Built-in Modules</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Python Ki Ready-Made Toolkit</h4>
+                <p>Python ke sath bahut saari aisi files (modules) aati hain jinme pehle se code likha hota hai. Unhe use karne ke liye bas hume unhe <code>import</code> karna hota hai.</p>
+                
+                <h5 class="text-primary mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">import</span> math<br>
+                    <span class="text-primary">import</span> random<br>
+                    <span class="text-primary">import</span> datetime<br><br>
+
+                    <span class="text-secondary"># 1. Math Module (Calculations ke liye)</span><br>
+                    <span class="text-info">print</span>(math.<span class="text-info">sqrt</span>(<span class="text-warning">16</span>))  <span class="text-secondary"># Output: 4.0 (Square Root)</span><br>
+                    <span class="text-info">print</span>(math.pi)        <span class="text-secondary"># Output: 3.141592...</span><br><br>
+
+                    <span class="text-secondary"># 2. Random Module (Games/Lottery me use hota hai)</span><br>
+                    dice_roll = random.<span class="text-info">randint</span>(<span class="text-warning">1</span>, <span class="text-warning">6</span>)<br>
+                    <span class="text-info">print</span>(<span class="text-success">f"Ludo Dice: {dice_roll}"</span>)<br><br>
+
+                    <span class="text-secondary"># 3. Datetime Module (Time aur Date ke liye)</span><br>
+                    current_time = datetime.datetime.<span class="text-info">now</span>()<br>
+                    <span class="text-info">print</span>(<span class="text-success">f"Abhi ka time: {current_time}"</span>)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

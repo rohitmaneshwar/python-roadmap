@@ -1,0 +1,29 @@
+<div class="modal fade" id="tuplesModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-info">
+                <h5 class="modal-title text-info"><i class="fa-solid fa-lock"></i> Python Tuples ()</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Tuples: Ordered & Unchangeable (Immutable)</h4>
+                <p>Tuples bilkul Lists ki tarah hote hain, bas ek bada difference hai: <strong>Aap Tuple banne ke baad usme se koi item add, remove ya change nahi kar sakte.</strong> Ye security aur performance ke liye best hain jab data fix rakhna ho (jaise coordinates ya days of the week).</p>
+                
+                
+
+                <div class="bg-dark p-3 rounded border border-secondary mb-4 font-monospace" style="font-size: 0.9rem;">
+                    coordinates = (<span class="text-warning">10.5</span>, <span class="text-warning">20.8</span>)<br>
+                    <span class="text-info">print</span>(coordinates[<span class="text-warning">1</span>]) <span class="text-secondary"># Output: 20.8</span><br><br>
+
+                    <span class="text-secondary"># Error Example (Tuples read-only hote hain)</span><br>
+                    <span class="text-danger">coordinates[0] = 15.0</span> <span class="text-secondary"># TypeError: 'tuple' object does not support item assignment</span><br><br>
+
+                    <span class="text-secondary"># Unpacking a Tuple</span><br>
+                    colors = (<span class="text-success">"Red"</span>, <span class="text-success">"Green"</span>, <span class="text-success">"Blue"</span>)<br>
+                    (r, g, b) = colors<br>
+                    <span class="text-info">print</span>(g) <span class="text-secondary"># Output: Green</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

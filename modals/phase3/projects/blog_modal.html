@@ -1,0 +1,97 @@
+<div class="modal fade" id="blogModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-blog text-danger"></i> Complete Full-stack Blog (Flask)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Project Overview</h4>
+                <p>Ye ek fully working Blog Application hai. Isme hum form fill karke naya article Database (SQLite) me save karenge, aur fir wahi articles home page par dikhayenge.</p>
+                
+                <h5 class="text-danger fw-bold mt-4">1. Folder Structure:</h5>
+                <div class="bg-light p-3 rounded border border-secondary font-monospace text-dark mb-4" style="font-size: 0.9rem;">
+                    /my_blog<br>
+                    &nbsp;&nbsp;├── app.py<br>
+                    &nbsp;&nbsp;└── /templates<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── index.html
+                </div>
+
+                <h5 class="text-danger fw-bold">2. Backend Code (<code>app.py</code>):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace text-light mb-4" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-primary">from</span> flask <span class="text-primary">import</span> Flask, render_template, request, redirect<br>
+                    <span class="text-primary">from</span> flask_sqlalchemy <span class="text-primary">import</span> SQLAlchemy<br><br>
+
+                    app = <span class="text-info">Flask</span>(__name__)<br>
+                    app.config[<span class="text-success">'SQLALCHEMY_DATABASE_URI'</span>] = <span class="text-success">'sqlite:///blog.db'</span><br>
+                    app.config[<span class="text-success">'SQLALCHEMY_TRACK_MODIFICATIONS'</span>] = <span class="text-primary">False</span><br>
+                    db = <span class="text-info">SQLAlchemy</span>(app)<br><br>
+
+                    <span class="text-secondary"># Database Model</span><br>
+                    <span class="text-primary">class</span> <span class="text-info">Post</span>(db.Model):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;id = db.<span class="text-info">Column</span>(db.Integer, primary_key=<span class="text-primary">True</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;title = db.<span class="text-info">Column</span>(db.String(<span class="text-warning">100</span>), nullable=<span class="text-primary">False</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;content = db.<span class="text-info">Column</span>(db.Text, nullable=<span class="text-primary">False</span>)<br><br>
+
+                    <span class="text-secondary"># Home Page - Sabhi posts dikhane ke liye</span><br>
+                    <span class="text-warning">@app.route</span>(<span class="text-success">'/'</span>)<br>
+                    <span class="text-primary">def</span> <span class="text-info">index</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;all_posts = Post.query.<span class="text-info">all</span>()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> <span class="text-info">render_template</span>(<span class="text-success">'index.html'</span>, posts=all_posts)<br><br>
+
+                    <span class="text-secondary"># Naya Post Add karne ka route</span><br>
+                    <span class="text-warning">@app.route</span>(<span class="text-success">'/add'</span>, methods=[<span class="text-success">'POST'</span>])<br>
+                    <span class="text-primary">def</span> <span class="text-info">add_post</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;post_title = request.form[<span class="text-success">'title'</span>]<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;post_content = request.form[<span class="text-success">'content'</span>]<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;new_post = <span class="text-info">Post</span>(title=post_title, content=post_content)<br><br>
+                    
+                    &nbsp;&nbsp;&nbsp;&nbsp;db.session.<span class="text-info">add</span>(new_post)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;db.session.<span class="text-info">commit</span>()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> <span class="text-info">redirect</span>(<span class="text-success">'/'</span>) <span class="text-secondary"># Wapas home page par bhej do</span><br><br>
+
+                    <span class="text-primary">if</span> __name__ == <span class="text-success">'__main__'</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">with</span> app.app_context():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;db.<span class="text-info">create_all</span>() <span class="text-secondary"># Database file banayega</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;app.<span class="text-info">run</span>(debug=<span class="text-primary">True</span>)
+                </div>
+
+                <h5 class="text-danger fw-bold">3. Frontend UI (<code>templates/index.html</code>):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace text-light mb-4" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-secondary">&lt;!DOCTYPE html&gt;</span><br>
+                    <span class="text-info">&lt;html&gt;</span><br>
+                    <span class="text-info">&lt;body&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;h1&gt;</span>My Awesome Blog<span class="text-info">&lt;/h1&gt;</span><br><br>
+                    
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary">&lt;!-- Naya post dalne ka Form --&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;form</span> <span class="text-warning">action</span>=<span class="text-success">"/add"</span> <span class="text-warning">method</span>=<span class="text-success">"POST"</span><span class="text-info">&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;input</span> <span class="text-warning">type</span>=<span class="text-success">"text"</span> <span class="text-warning">name</span>=<span class="text-success">"title"</span> <span class="text-warning">placeholder</span>=<span class="text-success">"Blog Title"</span> <span class="text-warning">required</span><span class="text-info">&gt;&lt;br&gt;&lt;br&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;textarea</span> <span class="text-warning">name</span>=<span class="text-success">"content"</span> <span class="text-warning">placeholder</span>=<span class="text-success">"Write your article here..."</span> <span class="text-warning">required</span><span class="text-info">&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;button</span> <span class="text-warning">type</span>=<span class="text-success">"submit"</span><span class="text-info">&gt;</span>Publish Post<span class="text-info">&lt;/button&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;/form&gt;</span><br><br>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;hr&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;h2&gt;</span>All Posts<span class="text-info">&lt;/h2&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary">&lt;!-- Jinja2 Loop: Database se aane wale data ko print karna --&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-warning">{% for post in posts %}</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;div</span> <span class="text-warning">style</span>=<span class="text-success">"border: 1px solid black; padding: 10px; margin-bottom: 10px;"</span><span class="text-info">&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;h3&gt;</span><span class="text-warning">{{ post.title }}</span><span class="text-info">&lt;/h3&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;p&gt;</span><span class="text-warning">{{ post.content }}</span><span class="text-info">&lt;/p&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;/div&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-warning">{% endfor %}</span><br><br>
+
+                    <span class="text-info">&lt;/body&gt;</span><br>
+                    <span class="text-info">&lt;/html&gt;</span>
+                </div>
+
+                <h5 class="text-danger fw-bold">4. How to Run?</h5>
+                <ol class="text-dark">
+                    <li>Terminal me type karein: <code>pip install flask flask-sqlalchemy</code></li>
+                    <li>Files ko upar diye gaye structure ke hisab se save karein.</li>
+                    <li>Terminal me type karein: <code>python app.py</code></li>
+                    <li>Browser open karke <strong>http://127.0.0.main:5000</strong> par jayein. Aapka blog live hoga!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>

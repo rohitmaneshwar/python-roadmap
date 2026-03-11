@@ -1,0 +1,33 @@
+<div class="modal fade" id="regexModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-warning">
+                <h5 class="modal-title text-warning"><i class="fa-solid fa-magnifying-glass-chart"></i> Regular Expressions (RegEx)</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Advance Search and Match</h4>
+                <p>RegEx ek bohot powerful tool hai. Iska use kisi bade paragraph me se Email IDs nikalne, Phone numbers dhoondhne ya Password strength check karne ke liye hota hai.</p>
+                
+                
+                
+                <h5 class="text-warning mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">import</span> re<br><br>
+
+                    text = <span class="text-success">"Mera email raman.dev@gmail.com hai aur number 9876543210 hai."</span><br><br>
+
+                    <span class="text-secondary"># 1. Sirf Numbers dhoondhna</span><br>
+                    <span class="text-secondary"># \d ka matlab hota hai 'digit' (0-9) aur + ka matlab 1 ya usse zyada</span><br>
+                    phone_numbers = re.<span class="text-info">findall</span>(<span class="text-success">r'\d+'</span>, text)<br>
+                    <span class="text-info">print</span>(phone_numbers) <span class="text-secondary"># Output: ['9876543210']</span><br><br>
+
+                    <span class="text-secondary"># 2. Email ID dhoondhna (Advance Pattern)</span><br>
+                    email_pattern = <span class="text-success">r'[a-zA-Z0-9._]+@[a-zA-Z0-9]+\.[a-zA-Z]{2,}'</span><br>
+                    emails = re.<span class="text-info">findall</span>(email_pattern, text)<br>
+                    <span class="text-info">print</span>(emails) <span class="text-secondary"># Output: ['raman.dev@gmail.com']</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="modal fade" id="stringFormattingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-info">
+                <h5 class="modal-title text-info"><i class="fa-solid fa-font"></i> String Formatting & Methods</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Strings ke sath Khelna</h4>
+                <p>Text data ko manipulate karne ke liye Python mein bahut saare in-built methods hote hain. Aur variable ko string ke beech me likhne ke liye <strong>f-strings</strong> (Python 3.6+) sabse best hain.</p>
+                
+                <div class="bg-dark p-3 rounded border border-secondary mb-4 font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># --- f-strings ---</span><br>
+                    item = <span class="text-success">"Pizza"</span><br>
+                    price = <span class="text-warning">299</span><br>
+                    <span class="text-info">print</span>(<span class="text-success">f"Mujhe ek {item} chahiye, jiska price ₹{price} hai."</span>)<br><br>
+
+                    <span class="text-secondary"># --- String Methods ---</span><br>
+                    text = <span class="text-success">"  hello Python  "</span><br>
+                    <span class="text-info">print</span>(text.<span class="text-info">upper</span>())  <span class="text-secondary"># "  HELLO PYTHON  "</span><br>
+                    <span class="text-info">print</span>(text.<span class="text-info">strip</span>())  <span class="text-secondary"># "hello Python" (Aage-peechhe ka space hatata hai)</span><br>
+                    <span class="text-info">print</span>(text.<span class="text-info">replace</span>(<span class="text-success">"hello"</span>, <span class="text-success">"Bye"</span>)) <span class="text-secondary"># "  Bye Python  "</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

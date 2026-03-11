@@ -1,0 +1,31 @@
+<div class="modal fade" id="contextManagerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-info">
+                <h5 class="modal-title text-info"><i class="fa-solid fa-box-archive"></i> Context Managers (with open)</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">The Smart Way to Handle Files</h4>
+                <p>Pichle example me aapne dekha ki hume har baar <code>file.close()</code> likhna padta hai. Agar program beech me crash ho jaye, to file open reh jati hai jisse memory leak ho sakta hai.</p>
+                <p>Iska best solution hai <strong>Context Managers</strong> (<code>with</code> keyword). Ye apna kaam khatam hone ke baad file ko <strong>automatically close</strong> kar deta hai, chahe error hi kyun na aa jaye!</p>
+                
+                <h5 class="text-info mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># Sahi aur Modern Tareeka (Best Practice)</span><br>
+                    <span class="text-primary">with</span> <span class="text-info">open</span>(<span class="text-success">"log.txt"</span>, <span class="text-success">"w"</span>) <span class="text-primary">as</span> file:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;file.<span class="text-info">write</span>(<span class="text-success">"System started at 10 AM\n"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;file.<span class="text-info">write</span>(<span class="text-success">"No errors found."</span>)<br>
+                    <span class="text-secondary"># Yahan par aate hi file automatically close ho jayegi!</span><br>
+                    <span class="text-secondary"># close() likhne ki zaroorat nahi hai.</span><br><br>
+
+                    <span class="text-secondary"># File Padhna with Context Manager</span><br>
+                    <span class="text-primary">with</span> <span class="text-info">open</span>(<span class="text-success">"log.txt"</span>, <span class="text-success">"r"</span>) <span class="text-primary">as</span> f:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;lines = f.<span class="text-info">readlines</span>() <span class="text-secondary"># List of lines return karta hai</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">for</span> line <span class="text-primary">in</span> lines:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(line.<span class="text-info">strip</span>())
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

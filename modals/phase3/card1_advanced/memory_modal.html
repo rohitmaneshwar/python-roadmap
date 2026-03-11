@@ -1,0 +1,32 @@
+<div class="modal fade" id="memoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-dumpster text-danger"></i> Memory & Garbage Collection</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Python Apna Kachra Khud Saaf Karta Hai</h4>
+                <p>C/C++ me humein memory manually free karni padti hai. Par Python me <strong>Garbage Collector (GC)</strong> hota hai.</p>
+                <p>Python <strong>Reference Counting</strong> ka use karta hai. Jab aap koi variable banate hain (ex: <code>a = 10</code>), to uska count 1 ho jata hai. Jab aap us variable ko delete karte hain (<code>del a</code>) ya wo function ke bahar chala jata hai, to count 0 ho jata hai. Jaise hi count 0 hota hai, Garbage Collector aakar us memory ko RAM se automatically clean kar deta hai.</p>
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">import</span> sys<br><br>
+
+                    my_list = [<span class="text-warning">1</span>, <span class="text-warning">2</span>, <span class="text-warning">3</span>]<br>
+                    <span class="text-secondary"># sys.getrefcount() batata hai ki kitne variables is data ko point kar rahe hain</span><br>
+                    <span class="text-info">print</span>(sys.<span class="text-info">getrefcount</span>(my_list)) <span class="text-secondary"># Output: 2 (1 my_list ka + 1 function call ka)</span><br><br>
+
+                    b = my_list <span class="text-secondary"># Ab 'b' bhi usi list ko point kar raha hai</span><br>
+                    <span class="text-info">print</span>(sys.<span class="text-info">getrefcount</span>(my_list)) <span class="text-secondary"># Output: 3</span><br><br>
+
+                    <span class="text-primary">del</span> b <span class="text-secondary"># 'b' ko delete kiya</span><br>
+                    <span class="text-info">print</span>(sys.<span class="text-info">getrefcount</span>(my_list)) <span class="text-secondary"># Wapas 2 ho gaya</span><br><br>
+
+                    <span class="text-secondary"># Jab my_list bhi delete ho jayegi, Garbage Collector RAM free kar dega.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

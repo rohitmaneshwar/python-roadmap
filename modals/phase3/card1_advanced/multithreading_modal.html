@@ -1,0 +1,45 @@
+<div class="modal fade" id="multithreadingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-code-merge text-danger"></i> Multithreading vs Multiprocessing</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Ek Sath Bahut Saare Kaam Karna</h4>
+                <p><strong>Multithreading:</strong> Ek hi program ke andar alag-alag tasks ek sath chalana (jaise file download ho rahi hai aur UI bhi chal raha hai). Ye I/O bound tasks (internet/files) ke liye acha hai.</p>
+                <p><strong>Multiprocessing:</strong> Computer ke multiple CPU cores ka use karke alag-alag programs ek sath chalana. Ye heavy math/CPU bound tasks ke liye acha hai.</p>
+                
+                
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code (Multithreading):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">import</span> threading<br>
+                    <span class="text-primary">import</span> time<br><br>
+
+                    <span class="text-primary">def</span> <span class="text-info">print_numbers</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">for</span> i <span class="text-primary">in</span> <span class="text-info">range</span>(<span class="text-warning">5</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time.<span class="text-info">sleep</span>(<span class="text-warning">1</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Number: {i}"</span>)<br><br>
+
+                    <span class="text-primary">def</span> <span class="text-info">print_letters</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">for</span> char <span class="text-primary">in</span> [<span class="text-success">'A'</span>, <span class="text-success">'B'</span>, <span class="text-success">'C'</span>, <span class="text-success">'D'</span>, <span class="text-success">'E'</span>]:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time.<span class="text-info">sleep</span>(<span class="text-warning">1.5</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Letter: {char}"</span>)<br><br>
+
+                    <span class="text-secondary"># Threads Banana</span><br>
+                    t1 = threading.<span class="text-info">Thread</span>(target=print_numbers)<br>
+                    t2 = threading.<span class="text-info">Thread</span>(target=print_letters)<br><br>
+
+                    <span class="text-secondary"># Threads Start Karna (Dono functions ek sath challenge)</span><br>
+                    t1.<span class="text-info">start</span>()<br>
+                    t2.<span class="text-info">start</span>()<br><br>
+
+                    t1.<span class="text-info">join</span>() <span class="text-secondary"># Wait for t1 to finish</span><br>
+                    t2.<span class="text-info">join</span>() <span class="text-secondary"># Wait for t2 to finish</span><br>
+                    <span class="text-info">print</span>(<span class="text-success">"Dono kaam poore ho gaye!"</span>)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

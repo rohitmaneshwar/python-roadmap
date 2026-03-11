@@ -1,0 +1,51 @@
+<div class="modal fade" id="expenseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-warning bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-wallet text-warning"></i> Expense Tracker (CSV)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Project Overview</h4>
+                <p>Is app me user apne daily kharche add kar sakta hai. Sabse khaas baat ye hai ki hum isme <code>csv</code> module ka use karenge. Yani jab aap program band bhi kar denge, to aapka data Excel-like CSV file me safe rahega. Isme hum File Handling (read/write) ki full practice karenge.</p>
+                
+                <h5 class="text-warning mt-4 fw-bold">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-primary">import</span> csv<br>
+                    <span class="text-primary">import</span> os<br><br>
+
+                    FILE_NAME = <span class="text-success">"expenses.csv"</span><br><br>
+
+                    <span class="text-primary">def</span> <span class="text-info">add_expense</span>(date, item, amount):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">with</span> <span class="text-info">open</span>(FILE_NAME, mode=<span class="text-success">'a'</span>, newline=<span class="text-success">''</span>) <span class="text-primary">as</span> file:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writer = csv.<span class="text-info">writer</span>(file)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writer.<span class="text-info">writerow</span>([date, item, amount])<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Expense added successfully!\n"</span>)<br><br>
+
+                    <span class="text-primary">def</span> <span class="text-info">view_expenses</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if not</span> os.path.<span class="text-info">exists</span>(FILE_NAME):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-danger">"No expenses recorded yet.\n"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"--- Your Expenses ---"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">with</span> <span class="text-info">open</span>(FILE_NAME, mode=<span class="text-success">'r'</span>) <span class="text-primary">as</span> file:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reader = csv.<span class="text-info">reader</span>(file)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">for</span> row <span class="text-primary">in</span> reader:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Date: {row[0]} | Item: {row[1]} | ₹{row[2]}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"---------------------\n"</span>)<br><br>
+
+                    <span class="text-secondary"># Main Loop (Menu)</span><br>
+                    <span class="text-primary">while True</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-warning">"1. Add Expense  2. View Expenses  3. Exit"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;choice = <span class="text-info">input</span>(<span class="text-success">"Choose an option: "</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> choice == <span class="text-success">'1'</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d = <span class="text-info">input</span>(<span class="text-success">"Enter date (DD-MM-YYYY): "</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i = <span class="text-info">input</span>(<span class="text-success">"Enter item name: "</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a = <span class="text-info">input</span>(<span class="text-success">"Enter amount: "</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">add_expense</span>(d, i, a)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> choice == <span class="text-success">'2'</span>: <span class="text-info">view_expenses</span>()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> choice == <span class="text-success">'3'</span>: <span class="text-primary">break</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

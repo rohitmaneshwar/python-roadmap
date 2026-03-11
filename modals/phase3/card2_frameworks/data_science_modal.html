@@ -1,0 +1,44 @@
+<div class="modal fade" id="dataScienceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-chart-pie text-danger"></i> Data Science & Analysis</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Data Ke Sath Khelna</h4>
+                <p>Data Science ka matlab hai bahut saare data (jaise Excel sheets ya databases) me se kaam ki jankari nikalna. Python is field ka king 👑 hai, aur in 3 libraries ka sabse zyada use hota hai:</p>
+                <ul>
+                    <li><strong>NumPy:</strong> Complex math aur Arrays (list ka advanced version) ko bahut fast calculate karta hai.</li>
+                    <li><strong>Pandas:</strong> Data ko tables (rows aur columns) me arrange karne aur clean karne ke liye use hota hai. Iski tables ko 'DataFrame' kehte hain.</li>
+                    <li><strong>Matplotlib / Seaborn:</strong> Data ko graphs (Bar charts, Pie charts) me dikhane ke liye.</li>
+                </ul>
+
+                
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code (Pandas DataFrame):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">import</span> pandas <span class="text-primary">as</span> pd<br><br>
+
+                    <span class="text-secondary"># Dictionary se data banana</span><br>
+                    data = {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-success">"Name"</span>: [<span class="text-success">"Rahul"</span>, <span class="text-success">"Priya"</span>, <span class="text-success">"Amit"</span>],<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-success">"Age"</span>: [<span class="text-warning">24</span>, <span class="text-warning">22</span>, <span class="text-warning">27</span>],<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-success">"City"</span>: [<span class="text-success">"Delhi"</span>, <span class="text-success">"Mumbai"</span>, <span class="text-success">"Pune"</span>]<br>
+                    }<br><br>
+
+                    <span class="text-secondary"># Data ko DataFrame (Excel jaisi Table) me badalna</span><br>
+                    df = pd.<span class="text-info">DataFrame</span>(data)<br><br>
+
+                    <span class="text-info">print</span>(<span class="text-success">"--- Student Data ---"</span>)<br>
+                    <span class="text-info">print</span>(df)<br><br>
+
+                    <span class="text-secondary"># Sirf un logo ko nikalna jinki age 23 se zyada hai</span><br>
+                    older_students = df[df[<span class="text-success">"Age"</span>] > <span class="text-warning">23</span>]<br>
+                    <span class="text-info">print</span>(<span class="text-success">"\n--- Older than 23 ---"</span>)<br>
+                    <span class="text-info">print</span>(older_students)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

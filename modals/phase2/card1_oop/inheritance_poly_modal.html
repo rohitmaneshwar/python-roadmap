@@ -1,0 +1,39 @@
+<div class="modal fade" id="inheritanceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-success">
+                <h5 class="modal-title text-success"><i class="fa-solid fa-sitemap"></i> Inheritance & Polymorphism</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Reusing and Modifying Code</h4>
+                <p><strong>Inheritance:</strong> Ek class dusri class ke features (Parent se Child) le sakti hai. Isse code repeat nahi karna padta.<br>
+                <strong>Polymorphism:</strong> Same naam ka function alag-alag class me alag kaam kar sakta hai (Method Overriding).</p>
+
+                
+                
+                <h5 class="text-success mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-secondary"># Parent Class</span><br>
+                    <span class="text-primary">class</span> <span class="text-info">Animal</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">def</span> <span class="text-info">make_sound</span>(<span class="text-primary">self</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Some generic sound"</span>)<br><br>
+
+                    <span class="text-secondary"># Child Class (Inherits from Animal)</span><br>
+                    <span class="text-primary">class</span> <span class="text-info">Cat</span>(<span class="text-info">Animal</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># Polymorphism: Parent ke method ko override (badal) diya</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">def</span> <span class="text-info">make_sound</span>(<span class="text-primary">self</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Meow! Meow!"</span>)<br><br>
+                    
+                    <span class="text-secondary"># Child Class 2</span><br>
+                    <span class="text-primary">class</span> <span class="text-info">Cow</span>(<span class="text-info">Animal</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">def</span> <span class="text-info">make_sound</span>(<span class="text-primary">self</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Moo!"</span>)<br><br>
+
+                    my_cat = <span class="text-info">Cat</span>()<br>
+                    my_cat.<span class="text-info">make_sound</span>() <span class="text-secondary"># Output: Meow! Meow!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

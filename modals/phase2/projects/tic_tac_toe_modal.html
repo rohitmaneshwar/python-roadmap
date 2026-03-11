@@ -1,0 +1,54 @@
+<div class="modal fade" id="tictactoeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-warning bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-gamepad text-warning"></i> Tic-Tac-Toe (Terminal Game)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Project Overview</h4>
+                <p>Ye game 2D Arrays (Lists ke andar Lists) aur complex logic ko samajhne ke liye perfect hai. Hum ek 3x3 grid banayenge jisme do players bari-bari se 'X' aur 'O' dalenge. Loop tab tak chalega jab tak koi jeet nahi jata ya game draw nahi ho jata.</p>
+                
+                
+
+                <h5 class="text-warning mt-4 fw-bold">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem; overflow-x: auto;">
+                    board = [<span class="text-success">" "</span>] * <span class="text-warning">9</span><br><br>
+
+                    <span class="text-primary">def</span> <span class="text-info">print_board</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"{board[0]} | {board[1]} | {board[2]}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"--+---+--"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"{board[3]} | {board[4]} | {board[5]}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"--+---+--"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"{board[6]} | {board[7]} | {board[8]}\n"</span>)<br><br>
+
+                    <span class="text-primary">def</span> <span class="text-info">check_winner</span>(player):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;win_cond = [(<span class="text-warning">0</span>,<span class="text-warning">1</span>,<span class="text-warning">2</span>), (<span class="text-warning">3</span>,<span class="text-warning">4</span>,<span class="text-warning">5</span>), (<span class="text-warning">6</span>,<span class="text-warning">7</span>,<span class="text-warning">8</span>), <span class="text-secondary"># Rows</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="text-warning">0</span>,<span class="text-warning">3</span>,<span class="text-warning">6</span>), (<span class="text-warning">1</span>,<span class="text-warning">4</span>,<span class="text-warning">7</span>), (<span class="text-warning">2</span>,<span class="text-warning">5</span>,<span class="text-warning">8</span>), <span class="text-secondary"># Columns</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="text-warning">0</span>,<span class="text-warning">4</span>,<span class="text-warning">8</span>), (<span class="text-warning">2</span>,<span class="text-warning">4</span>,<span class="text-warning">6</span>)]             <span class="text-secondary"># Diagonals</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">for</span> condition <span class="text-primary">in</span> win_cond:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> board[condition[<span class="text-warning">0</span>]] == board[condition[<span class="text-warning">1</span>]] == board[condition[<span class="text-warning">2</span>]] == player:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return True</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return False</span><br><br>
+
+                    current_player = <span class="text-success">"X"</span><br>
+                    <span class="text-primary">for</span> turn <span class="text-primary">in</span> <span class="text-info">range</span>(<span class="text-warning">9</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print_board</span>()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;move = <span class="text-info">int</span>(<span class="text-info">input</span>(<span class="text-success">f"Player {current_player}, enter position (1-9): "</span>)) - <span class="text-warning">1</span><br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> board[move] == <span class="text-success">" "</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;board[move] = current_player<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> <span class="text-info">check_winner</span>(current_player):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print_board</span>()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Congratulations! Player {current_player} wins!"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">break</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_player = <span class="text-success">"O"</span> <span class="text-primary">if</span> current_player == <span class="text-success">"X"</span> <span class="text-primary">else</span> <span class="text-success">"X"</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-danger">"Space already taken! Try again."</span>)<br>
+                    <span class="text-primary">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print_board</span>()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"It's a draw!"</span>)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+<div class="modal fade" id="chatAppModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-comments text-danger"></i> Real-time Chat App (WebSockets)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Project Overview</h4>
+                <p>Ye WhatsApp jaisa ek Live Chat Room hai. Isme page refresh karne ki zaroorat nahi padti. Hum <code>Flask-SocketIO</code> aur JavaScript ka use karenge. Jab aap browser ke do alag-alag tabs me is app ko kholenge, to ek tab se bheja gaya message turant dusre tab me dikhega!</p>
+                
+                <h5 class="text-danger fw-bold mt-4">1. Folder Structure:</h5>
+                <div class="bg-light p-3 rounded border border-secondary font-monospace text-dark mb-4" style="font-size: 0.9rem;">
+                    /my_chat_app<br>
+                    &nbsp;&nbsp;├── app.py<br>
+                    &nbsp;&nbsp;└── /templates<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── chat.html
+                </div>
+
+                <h5 class="text-danger fw-bold">2. Backend Code (<code>app.py</code>):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace text-light mb-4" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-primary">from</span> flask <span class="text-primary">import</span> Flask, render_template<br>
+                    <span class="text-primary">from</span> flask_socketio <span class="text-primary">import</span> SocketIO, send<br><br>
+
+                    app = <span class="text-info">Flask</span>(__name__)<br>
+                    app.config[<span class="text-success">'SECRET_KEY'</span>] = <span class="text-success">'mysecret'</span><br>
+                    socketio = <span class="text-info">SocketIO</span>(app, cors_allowed_origins=<span class="text-success">"*"</span>)<br><br>
+
+                    <span class="text-secondary"># HTML Page show karne ke liye</span><br>
+                    <span class="text-warning">@app.route</span>(<span class="text-success">'/'</span>)<br>
+                    <span class="text-primary">def</span> <span class="text-info">index</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> <span class="text-info">render_template</span>(<span class="text-success">'chat.html'</span>)<br><br>
+
+                    <span class="text-secondary"># Jab koi naya message aayega, to ye function chalega</span><br>
+                    <span class="text-warning">@socketio.on</span>(<span class="text-success">'message'</span>)<br>
+                    <span class="text-primary">def</span> <span class="text-info">handle_message</span>(msg):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"User ka Message Aaya: {msg}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># broadcast=True sabhi connected logo ko message bhej dega</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">send</span>(msg, broadcast=<span class="text-primary">True</span>)<br><br>
+
+                    <span class="text-primary">if</span> __name__ == <span class="text-success">'__main__'</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;socketio.<span class="text-info">run</span>(app, debug=<span class="text-primary">True</span>)
+                </div>
+
+                <h5 class="text-danger fw-bold">3. Frontend UI (<code>templates/chat.html</code>):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace text-light mb-4" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-secondary">&lt;!DOCTYPE html&gt;</span><br>
+                    <span class="text-info">&lt;html&gt;</span><br>
+                    <span class="text-info">&lt;head&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary">&lt;!-- Socket.io ki library link --&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;script</span> <span class="text-warning">src</span>=<span class="text-success">"https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"</span><span class="text-info">&gt;&lt;/script&gt;</span><br>
+                    <span class="text-info">&lt;/head&gt;</span><br>
+                    <span class="text-info">&lt;body&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;h2&gt;</span>Live Global Chat<span class="text-info">&lt;/h2&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;ul</span> <span class="text-warning">id</span>=<span class="text-success">"messages"</span> <span class="text-warning">style</span>=<span class="text-success">"height: 300px; overflow-y: scroll; border: 1px solid black;"</span><span class="text-info">&gt;&lt;/ul&gt;</span><br><br>
+                    
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;input</span> <span class="text-warning">type</span>=<span class="text-success">"text"</span> <span class="text-warning">id</span>=<span class="text-success">"myMessage"</span> <span class="text-warning">placeholder</span>=<span class="text-success">"Type a message..."</span><span class="text-info">&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;button</span> <span class="text-warning">onclick</span>=<span class="text-success">"sendMessage()"</span><span class="text-info">&gt;</span>Send<span class="text-info">&lt;/button&gt;</span><br><br>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;script&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">var</span> socket = <span class="text-info">io</span>(); <span class="text-secondary">// Server se connect karna</span><br><br>
+                        
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary">// Server se koi message aaye to list me add karo</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;socket.<span class="text-info">on</span>(<span class="text-success">'message'</span>, <span class="text-primary">function</span>(msg) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">var</span> li = document.<span class="text-info">createElement</span>(<span class="text-success">"li"</span>);<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li.innerText = msg;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.<span class="text-info">getElementById</span>(<span class="text-success">"messages"</span>).<span class="text-info">appendChild</span>(li);<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});<br><br>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary">// Button click par message server ko bhejna</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">function</span> <span class="text-info">sendMessage</span>() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">var</span> input = document.<span class="text-info">getElementById</span>(<span class="text-success">"myMessage"</span>);<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;socket.<span class="text-info">send</span>(input.value);<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input.value = <span class="text-success">''</span>; <span class="text-secondary">// Box khali karna</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">&lt;/script&gt;</span><br>
+                    <span class="text-info">&lt;/body&gt;</span><br>
+                    <span class="text-info">&lt;/html&gt;</span>
+                </div>
+
+                <h5 class="text-danger fw-bold">4. How to Run?</h5>
+                <ol class="text-dark">
+                    <li>Terminal me chalayein: <code>pip install flask flask-socketio eventlet</code></li>
+                    <li>Files ko upar wale structure me save karein.</li>
+                    <li>Terminal me chalayein: <code>python app.py</code></li>
+                    <li>Apne browser me <strong>2 alag-alag tabs</strong> me <code>http://127.0.0.1:5000</code> open karein. Ek tab se message bhejenge to dusre me bina refresh kiye turant dikhega!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>

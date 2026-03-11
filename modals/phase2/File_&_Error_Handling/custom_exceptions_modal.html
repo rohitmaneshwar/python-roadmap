@@ -1,0 +1,37 @@
+<div class="modal fade" id="customExceptionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger">
+                <h5 class="modal-title text-danger"><i class="fa-solid fa-triangle-exclamation"></i> Raising Custom Exceptions</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Apne Khud Ke Errors Banana</h4>
+                <p>Kabhi-kabhi system ke hisaab se koi error nahi hota, par aapke business logic ke hisaab se wo galat hota hai. Jaise: Umar (Age) negative me nahi ho sakti. Aise me hum <code>raise</code> keyword ka use karke khud error throw karte hain.</p>
+                
+                <h5 class="text-danger mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># 1. Simple Custom Error Raise karna</span><br>
+                    age = -<span class="text-warning">5</span><br>
+                    <span class="text-primary">if</span> age < <span class="text-warning">0</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">raise</span> <span class="text-info">ValueError</span>(<span class="text-success">"Umar 0 se kam nahi ho sakti!"</span>)<br><br>
+
+                    <span class="text-secondary"># 2. Advance: Custom Exception Class banana (OOPs ka use)</span><br>
+                    <span class="text-primary">class</span> <span class="text-info">LowBalanceError</span>(<span class="text-info">Exception</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># Exception class ko inherit kiya</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">pass</span><br><br>
+
+                    balance = <span class="text-warning">100</span><br>
+                    withdrawal = <span class="text-warning">500</span><br><br>
+                    
+                    <span class="text-primary">try</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> withdrawal > balance:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">raise</span> <span class="text-info">LowBalanceError</span>(<span class="text-success">"Aapke account me itne paise nahi hain!"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;balance -= withdrawal<br>
+                    <span class="text-primary">except</span> <span class="text-info">LowBalanceError</span> <span class="text-primary">as</span> e:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-danger">f"Transaction Failed: {e}"</span>)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="modal fade" id="classesModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-warning">
+                <h5 class="modal-title text-warning"><i class="fa-solid fa-building"></i> Classes and Objects</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Blueprints and Real Items</h4>
+                <p><strong>Class</strong> ek nakshe (blueprint) ki tarah hoti hai, aur <strong>Object</strong> us nakshe se bana hua asli ghar hota hai. Ek class (nakshe) se aap kitne bhi objects (ghar) bana sakte hain.</p>
+                
+                
+                
+                <h5 class="text-warning mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># Class banana (Blueprint)</span><br>
+                    <span class="text-primary">class</span> <span class="text-info">Dog</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;species = <span class="text-success">"Canine"</span> <span class="text-secondary"># Class attribute</span><br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">def</span> <span class="text-info">bark</span>(<span class="text-primary">self</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> <span class="text-success">"Woof! Woof!"</span><br><br>
+
+                    <span class="text-secondary"># Object banana (Real Item)</span><br>
+                    my_dog = <span class="text-info">Dog</span>()<br>
+                    <span class="text-info">print</span>(my_dog.species) <span class="text-secondary"># Output: Canine</span><br>
+                    <span class="text-info">print</span>(my_dog.<span class="text-info">bark</span>())  <span class="text-secondary"># Output: Woof! Woof!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

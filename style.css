@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap');
+
+:root {
+    --bg-primary: #f4f7f6;       /* Soft Light Background */
+    --text-primary: #2d3436;     /* Dark Slate Text */
+    --text-muted: #636e72;
+    --py-blue: #4B8BBE;
+    --py-yellow: #FFD43B;
+    --card-bg: #ffffff;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- Clean Navbar --- */
+.solid-nav {
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--py-blue) !important;
+}
+
+/* --- Friendly Cards --- */
+.glass-card {
+    background: var(--card-bg) !important;
+    border: none !important;
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Add colorful top borders to cards for a playful look */
+#beginner .glass-card { border-top: 5px solid #0984e3 !important; }
+#intermediate .glass-card { border-top: 5px solid #fdcb6e !important; }
+#advanced .glass-card { border-top: 5px solid #d63031 !important; }
+
+/* --- Text & Typography --- */
+.neon-text {
+    color: var(--py-blue) !important;
+    font-weight: 800;
+}
+
+.text-gradient {
+    color: var(--text-primary);
+    font-weight: 800;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    height: 80vh;
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    position: relative;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    margin-bottom: 50px;
+}
+
+.python-logo-main {
+    font-size: 7rem;
+    color: #ffffff;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+}
+
+.btn-neon {
+    background: var(--py-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(75, 139, 190, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-neon:hover {
+    background: #376a94;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(75, 139, 190, 0.5);
+}
+
+/* --- Interactive List Items --- */
+.custom-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f2f6;
+    position: relative;
+    padding-left: 20px;
+    color: var(--text-muted);
+}
+
+.custom-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--py-blue);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.clickable-item {
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 5px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.clickable-item:hover {
+    background: #f8f9fa;
+    transform: translateX(5px);
+}
+
+/* ========================================================
+   MAGIC CSS: Modals ko bina edit kiye Light theme banana 
+   ======================================================== */
+.modal-content {
+    background: #ffffff !important;
+    color: #2d3436 !important;
+    border: none !important;
+}
+
+.modal-header {
+    background: #f8fafc;
+}
+
+/* Modals ke andar ke text ko dark karna */
+.modal-body.text-light {
+    color: #4b5563 !important; 
+}
+
+/* Modals ke andar ka code block IDE jaisa dikhe */
+.modal-body .bg-dark {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Modal ke close button ko black karna */
+.btn-close-white {
+    filter: invert(1); 
+}
+
+/* ========================================================
+   RESOURCE CARDS STYLING
+   ======================================================== */
+.resource-card {
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+.resource-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ========================================================
+   PRO FOOTER STYLING
+   ======================================================== */
+.pro-footer {
+    background-color: #1e293b; /* Dark slate blue for premium feel */
+    color: #ffffff;
+    border-top: 5px solid var(--py-blue);
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--py-yellow);
+    transform: translateX(5px); /* Hover karne par text aage khiskega */
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: var(--py-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(75, 139, 190, 0.4);
+}
+
+

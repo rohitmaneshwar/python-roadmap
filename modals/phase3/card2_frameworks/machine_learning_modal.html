@@ -1,0 +1,43 @@
+<div class="modal fade" id="mlModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-robot text-danger"></i> Machine Learning (AI)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Computer Ko Sakhana</h4>
+                <p>Machine Learning (ML) me hum computer ko explicit rules nahi batate, balki use purana data dete hain, jisse wo khud pattern samajh kar nayi cheezon ka prediction karta hai (jaise Spam email filter karna ya Ghar ka price predict karna).</p>
+                <ul>
+                    <li><strong>Scikit-Learn (sklearn):</strong> Traditional ML algorithms (jaise Linear Regression, Decision Trees) ke liye sabse best aur aasan library.</li>
+                    <li><strong>TensorFlow & PyTorch:</strong> Advanced Deep Learning (AI) aur Neural Networks ke liye (jaise ChatGPT ya Image Recognition banane me use hota hai).</li>
+                </ul>
+
+                
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code (Simple ML Concept):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">from</span> sklearn.linear_model <span class="text-primary">import</span> LinearRegression<br>
+                    <span class="text-primary">import</span> numpy <span class="text-primary">as</span> np<br><br>
+
+                    <span class="text-secondary"># Purana Data: (Ghar ka Size vs Price)</span><br>
+                    <span class="text-secondary"># X = Size (sq ft), y = Price (Lakhs)</span><br>
+                    X = np.<span class="text-info">array</span>([[<span class="text-warning">500</span>], [<span class="text-warning">1000</span>], [<span class="text-warning">1500</span>], [<span class="text-warning">2000</span>]]) <br>
+                    y = np.<span class="text-info">array</span>([<span class="text-warning">25</span>, <span class="text-warning">50</span>, <span class="text-warning">75</span>, <span class="text-warning">100</span>])<br><br>
+
+                    <span class="text-secondary"># Model banana (Ek khaali dimag)</span><br>
+                    model = <span class="text-info">LinearRegression</span>()<br><br>
+
+                    <span class="text-secondary"># Model ko train karna (Data dekh kar pattern seekhna)</span><br>
+                    model.<span class="text-info">fit</span>(X, y)<br><br>
+
+                    <span class="text-secondary"># Naye ghar ka price predict karna (Maano 1200 sq ft ka ghar hai)</span><br>
+                    new_house_size = np.<span class="text-info">array</span>([[<span class="text-warning">1200</span>]])<br>
+                    predicted_price = model.<span class="text-info">predict</span>(new_house_size)<br><br>
+
+                    <span class="text-info">print</span>(<span class="text-success">f"1200 sqft ke ghar ka estimated price: ₹{predicted_price[0]:.2f} Lakhs"</span>)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

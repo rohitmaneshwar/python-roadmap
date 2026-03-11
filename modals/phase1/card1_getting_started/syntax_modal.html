@@ -1,0 +1,41 @@
+<div class="modal fade" id="syntaxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-info">
+                <h5 class="modal-title text-info"><i class="fa-solid fa-align-left"></i> Syntax, Indentation & Comments</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                
+                <h4 class="text-gradient mb-3">1. Indentation (Sabse Zaroori Rule!)</h4>
+                <p>C++ ya Java mein hum block of code batane ke liye curly brackets <code>{}</code> ka use karte hain, par Python mein hum <strong>Spaces (Indentation)</strong> ka use karte hain. Agar space galat jagah diya, to Python <code>IndentationError</code> de dega.</p>
+                
+                <div class="bg-dark p-3 rounded border border-secondary mb-4 font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-danger"># GALAT (Error aayega)</span><br>
+                    <span class="text-primary">if</span> <span class="text-warning">5</span> > <span class="text-warning">2</span>:<br>
+                    <span class="text-info">print</span>(<span class="text-success">"Five is greater than two!"</span>)<br><br>
+                    
+                    <span class="text-success"># SAHI (4 spaces ka gap)</span><br>
+                    <span class="text-primary">if</span> <span class="text-warning">5</span> > <span class="text-warning">2</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Five is greater than two!"</span>)
+                </div>
+
+                <hr class="border-secondary mb-4">
+
+                <h4 class="text-info mb-3">2. Comments (Notes for Developers)</h4>
+                <p>Comments wo lines hoti hain jinhe Python ignore kar deta hai. Ye code ko samajhne ke liye likhi jati hain.</p>
+                <ul class="mb-3">
+                    <li><strong>Single-line Comment:</strong> <code>#</code> symbol se shuru hota hai.</li>
+                    <li><strong>Multi-line Comment:</strong> 3 quotes <code>'''</code> ya <code>"""</code> ke andar likha jata hai.</li>
+                </ul>
+
+                <div class="bg-dark p-3 rounded border border-secondary mb-4 font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># Ye ek single line comment hai</span><br>
+                    <span class="text-info">print</span>(<span class="text-success">"Hello, World!"</span>) <span class="text-secondary"># Code ke baad bhi likh sakte hain</span><br><br>
+                    <span class="text-secondary">"""<br>Ye ek multi-line comment hai.<br>Isko docstring bhi kehte hain.<br>"""</span>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>

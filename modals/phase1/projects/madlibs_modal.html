@@ -1,0 +1,32 @@
+<div class="modal fade" id="madLibsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-success">
+                <h5 class="modal-title text-success"><i class="fa-solid fa-pen-nib"></i> Mad Libs Generator</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Project Overview</h4>
+                <p>Ye ek mazedar word game hai jisme user se kuch random words mange jate hain (noun, verb, adjective) aur fir unhe ek story me fit karke print kiya jata hai. Isme hum <code>input()</code> aur <strong>f-strings</strong> ki practice karte hain.</p>
+                
+                <h5 class="text-success mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># Mad Libs Generator</span><br><br>
+                    <span class="text-info">print</span>(<span class="text-success">"Welcome to the Mad Libs Game!"</span>)<br>
+                    <span class="text-info">print</span>(<span class="text-success">"Please answer the following questions:"</span>)<br><br>
+
+                    noun = <span class="text-info">input</span>(<span class="text-success">"Enter a noun (e.g., dog, car): "</span>)<br>
+                    adjective = <span class="text-info">input</span>(<span class="text-success">"Enter an adjective (e.g., big, funny): "</span>)<br>
+                    verb = <span class="text-info">input</span>(<span class="text-success">"Enter a verb (e.g., run, jump): "</span>)<br>
+                    place = <span class="text-info">input</span>(<span class="text-success">"Enter a place: "</span>)<br><br>
+
+                    <span class="text-secondary"># Story ko format karna</span><br>
+                    story = <span class="text-success">f"One day, a {adjective} {noun} decided to {verb} all the way to {place}. It was a wild adventure!"</span><br><br>
+
+                    <span class="text-info">print</span>(<span class="text-success">"\n--- Here is your Story ---"</span>)<br>
+                    <span class="text-info">print</span>(story)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

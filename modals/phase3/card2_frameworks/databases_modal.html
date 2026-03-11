@@ -1,0 +1,42 @@
+<div class="modal fade" id="databaseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-database text-danger"></i> Databases & ORMs</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Data Ko Permanently Save Karna</h4>
+                <p>Ek bade application me data CSV file me save nahi kiya jata, balki secure aur fast Databases me save hota hai.</p>
+                <p>Sabse badi problem: Python OOPs (Objects) par chalta hai, aur SQL Database tables par. In dono ko aapas me jodne ke liye hum <strong>ORM (Object-Relational Mapper)</strong> ka use karte hain. Isse aapko lambi SQL queries likhne ki zaroorat nahi padti, aap Python code se hi database handle kar sakte hain.</p>
+                <ul>
+                    <li><strong>SQLAlchemy:</strong> SQL databases (MySQL, PostgreSQL) ke liye sabse famous Python ORM.</li>
+                    <li><strong>MongoDB (NoSQL):</strong> Agar aapka data JSON jaisa hai (bina fixed tables ke), to MongoDB aur <code>PyMongo</code> library best hai.</li>
+                </ul>
+
+                
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code (SQLAlchemy ORM Idea):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">from</span> sqlalchemy <span class="text-primary">import</span> Column, Integer, String<br>
+                    <span class="text-primary">from</span> sqlalchemy.orm <span class="text-primary">import</span> declarative_base<br><br>
+
+                    Base = <span class="text-info">declarative_base</span>()<br><br>
+
+                    <span class="text-secondary"># Python ki Class direct Database ki Table ban jayegi!</span><br>
+                    <span class="text-primary">class</span> <span class="text-info">User</span>(Base):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;__tablename__ = <span class="text-success">'users'</span><br><br>
+                    
+                    &nbsp;&nbsp;&nbsp;&nbsp;id = <span class="text-info">Column</span>(Integer, primary_key=<span class="text-primary">True</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;username = <span class="text-info">Column</span>(String(<span class="text-warning">50</span>))<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;email = <span class="text-info">Column</span>(String(<span class="text-warning">100</span>))<br><br>
+
+                    <span class="text-secondary"># Naya user database me dalne ka asaan tarika (Bina 'INSERT INTO' query likhe)</span><br>
+                    new_user = <span class="text-info">User</span>(username=<span class="text-success">"Raman"</span>, email=<span class="text-success">"raman@example.com"</span>)<br>
+                    <span class="text-secondary"># session.add(new_user)</span><br>
+                    <span class="text-secondary"># session.commit()</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

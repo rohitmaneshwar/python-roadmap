@@ -1,0 +1,50 @@
+<div class="modal fade" id="todoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-warning bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-list-check text-warning"></i> To-Do List App (File I/O)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Project Overview</h4>
+                <p>Ye ek productivity tool hai. Hum list me tasks add kar sakte hain, aur jab kaam ho jaye to unhe delete kar sakte hain. Isme List Data Structure aur <code>.txt</code> file handling dono ka use hota hai taaki program band hone par tasks delete na hon.</p>
+                
+                <h5 class="text-warning mt-4 fw-bold">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-primary">import</span> os<br><br>
+
+                    <span class="text-primary">def</span> <span class="text-info">load_tasks</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if not</span> os.path.<span class="text-info">exists</span>(<span class="text-success">"tasks.txt"</span>): <span class="text-primary">return</span> []<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">with</span> <span class="text-info">open</span>(<span class="text-success">"tasks.txt"</span>, <span class="text-success">"r"</span>) <span class="text-primary">as</span> f:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> [line.<span class="text-info">strip</span>() <span class="text-primary">for</span> line <span class="text-primary">in</span> f.<span class="text-info">readlines</span>()]<br><br>
+
+                    <span class="text-primary">def</span> <span class="text-info">save_tasks</span>(tasks):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">with</span> <span class="text-info">open</span>(<span class="text-success">"tasks.txt"</span>, <span class="text-success">"w"</span>) <span class="text-primary">as</span> f:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">for</span> task <span class="text-primary">in</span> tasks:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f.<span class="text-info">write</span>(task + <span class="text-success">"\n"</span>)<br><br>
+
+                    my_tasks = <span class="text-info">load_tasks</span>()<br><br>
+
+                    <span class="text-primary">while True</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-warning">"\n1. View Tasks  2. Add Task  3. Delete Task  4. Exit"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;choice = <span class="text-info">input</span>(<span class="text-success">"Choice: "</span>)<br><br>
+                    
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> choice == <span class="text-success">'1'</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"\n--- TO-DO LIST ---"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">for</span> i, task <span class="text-primary">in</span> <span class="text-info">enumerate</span>(my_tasks, <span class="text-warning">1</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"{i}. {task}"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> choice == <span class="text-success">'2'</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t = <span class="text-info">input</span>(<span class="text-success">"Enter new task: "</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my_tasks.<span class="text-info">append</span>(t)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">save_tasks</span>(my_tasks)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> choice == <span class="text-success">'3'</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;num = <span class="text-info">int</span>(<span class="text-info">input</span>(<span class="text-success">"Enter task number to delete: "</span>))<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> <span class="text-warning">0</span> < num <= <span class="text-info">len</span>(my_tasks):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my_tasks.<span class="text-info">pop</span>(num - <span class="text-warning">1</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">save_tasks</span>(my_tasks)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> choice == <span class="text-success">'4'</span>: <span class="text-primary">break</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

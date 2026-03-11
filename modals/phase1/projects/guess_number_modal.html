@@ -1,0 +1,37 @@
+<div class="modal fade" id="guessNumberModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-success">
+                <h5 class="modal-title text-success"><i class="fa-solid fa-dice"></i> Number Guessing Game</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Project Overview</h4>
+                <p>Computer 1 se 100 ke beech ek number sochega, aur aapko use guess karna hai. Har galat guess par computer batayega ki aapka number bada tha ya chhota. Isme hum <code>while</code> loops aur <code>if-else</code> ki practice karte hain.</p>
+                
+                <h5 class="text-success mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">import</span> random<br><br>
+
+                    number_to_guess = random.<span class="text-info">randint</span>(<span class="text-warning">1</span>, <span class="text-warning">100</span>)<br>
+                    attempts = <span class="text-warning">0</span><br><br>
+
+                    <span class="text-info">print</span>(<span class="text-success">"Welcome to the Number Guessing Game!"</span>)<br>
+                    <span class="text-info">print</span>(<span class="text-success">"I am thinking of a number between 1 and 100."</span>)<br><br>
+
+                    <span class="text-primary">while True</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;user_guess = <span class="text-info">int</span>(<span class="text-info">input</span>(<span class="text-success">"Guess the number: "</span>))<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;attempts += <span class="text-warning">1</span><br><br>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">if</span> user_guess < number_to_guess:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Too low! Try again."</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">elif</span> user_guess > number_to_guess:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Too high! Try again."</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">else</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Congratulations! You guessed it in {attempts} attempts."</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">break</span>  <span class="text-secondary"># Game over, loop se bahar</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

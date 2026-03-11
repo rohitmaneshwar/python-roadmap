@@ -1,0 +1,36 @@
+<div class="modal fade" id="webFrameworksModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-globe text-danger"></i> Web Development Frameworks</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Python Se Websites Banana</h4>
+                <p>Aap Python se poori website ka backend (server, database connection, login system) bana sakte hain. Iske liye 3 sabse popular frameworks hain:</p>
+                <ul>
+                    <li><strong>Django:</strong> "Batteries included" framework. Isme sab kuch pehle se bana hua milta hai (Admin panel, security, database). Bade projects ke liye best hai (Ex: Instagram, Pinterest).</li>
+                    <li><strong>Flask:</strong> "Micro" framework. Ye bahut chhota aur simple hota hai. Aapko jo chahiye wo aap khud jodte hain.</li>
+                    <li><strong>FastAPI:</strong> Aajkal ka sabse modern aur fast framework, jo Asynchronous programming par chalta hai. APIs banane ke liye No. 1 choice hai.</li>
+                </ul>
+
+                
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code (Flask se Ek Simple Website):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">from</span> flask <span class="text-primary">import</span> Flask<br><br>
+
+                    app = <span class="text-info">Flask</span>(__name__)<br><br>
+
+                    <span class="text-secondary"># Jab koi hamari website ke home page ('/') par aayega, to ye function chalega</span><br>
+                    <span class="text-warning">@app.route</span>(<span class="text-success">'/'</span>)<br>
+                    <span class="text-primary">def</span> <span class="text-info">home</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> <span class="text-success">"&lt;h1&gt;Welcome to My First Python Website!&lt;/h1&gt;"</span><br><br>
+
+                    <span class="text-primary">if</span> __name__ == <span class="text-success">'__main__'</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;app.<span class="text-info">run</span>(debug=<span class="text-primary">True</span>) <span class="text-secondary"># Server start karega</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

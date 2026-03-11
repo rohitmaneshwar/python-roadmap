@@ -1,0 +1,38 @@
+<div class="modal fade" id="asyncioModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-stopwatch text-danger"></i> Asynchronous Programming</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Wait Karte Waqt Dusra Kaam Karna</h4>
+                <p>Asyncio (Asynchronous I/O) modern Python ka bohot bada feature hai (FastAPI isi par based hai). Jab humara code kisi cheez ka wait kar raha hota hai (jaise database se data aana ya internet se file download hona), to asyncio us khali time me code ko rukne nahi deta, balki dusra task execute kar deta hai.</p>
+                
+                
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">import</span> asyncio<br><br>
+
+                    <span class="text-primary">async def</span> <span class="text-info">fetch_data</span>(id):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Task {id}: Data fetch karna shuru kiya..."</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">await</span> asyncio.<span class="text-info">sleep</span>(<span class="text-warning">2</span>) <span class="text-secondary"># 2 second wait (API call ka natak)</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">f"Task {id}: Data mil gaya!"</span>)<br><br>
+
+                    <span class="text-primary">async def</span> <span class="text-info">main</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># asyncio.gather se hum sabhi tasks ko ek sath chala sakte hain</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">await</span> asyncio.<span class="text-info">gather</span>(<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">fetch_data</span>(<span class="text-warning">1</span>),<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">fetch_data</span>(<span class="text-warning">2</span>),<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">fetch_data</span>(<span class="text-warning">3</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;)<br><br>
+
+                    <span class="text-secondary"># Async program ko run karne ke liye</span><br>
+                    asyncio.<span class="text-info">run</span>(<span class="text-info">main</span>())<br>
+                    <span class="text-secondary"># Teeno task almost ek sath khatam honge 2 second baad!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

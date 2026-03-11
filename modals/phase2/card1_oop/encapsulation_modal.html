@@ -1,0 +1,30 @@
+<div class="modal fade" id="encapsulationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger">
+                <h5 class="modal-title text-danger"><i class="fa-solid fa-shield-halved"></i> Encapsulation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-light p-4">
+                <h4 class="text-gradient mb-3">Data Hiding & Security</h4>
+                <p>Encapsulation ka matlab hai class ke sensitive data ko bahar ki duniya se chhupana taaki koi direct use badal na sake. Python me private variables banane ke liye hum naam ke aage double underscore (<code>__</code>) lagate hain.</p>
+                
+                <h5 class="text-danger mt-4">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-primary">class</span> <span class="text-info">BankAccount</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">def</span> <span class="text-info">__init__</span>(<span class="text-primary">self</span>, balance):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">self</span>.__balance = balance  <span class="text-secondary"># Private attribute (Hidden)</span><br><br>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-secondary"># Private data ko access karne ke liye Public methods (Getters) banate hain</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">def</span> <span class="text-info">get_balance</span>(<span class="text-primary">self</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> <span class="text-primary">self</span>.__balance<br><br>
+
+                    account = <span class="text-info">BankAccount</span>(<span class="text-warning">5000</span>)<br><br>
+
+                    <span class="text-secondary"># print(account.__balance)  <-- YAHAN ERROR AAYEGA! Data hidden hai.</span><br>
+                    <span class="text-info">print</span>(account.<span class="text-info">get_balance</span>()) <span class="text-secondary"># Output: 5000 (Sahi tarika)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

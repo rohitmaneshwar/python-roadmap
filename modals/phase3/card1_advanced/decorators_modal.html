@@ -1,0 +1,38 @@
+<div class="modal fade" id="decoratorsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-gift text-danger"></i> Python Decorators</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Function ke andar Function</h4>
+                <p>Decorator ek aisa function hota hai jo kisi dusre function ko modify ya enhance karta hai, bina uske original code ko change kiye. Ise <code>@decorator_name</code> syntax se use karte hain. Ye Web Frameworks (jaise Flask/Django) me routes banane aur login check karne ke liye bahut use hota hai.</p>
+                
+                
+
+                <h5 class="text-danger mt-4 fw-bold">Python Code:</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace" style="font-size: 0.9rem;">
+                    <span class="text-secondary"># Decorator function banana</span><br>
+                    <span class="text-primary">def</span> <span class="text-info">my_decorator</span>(func):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">def</span> <span class="text-info">wrapper</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Function chalne se pehle ka kaam!"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;func() <span class="text-secondary"># Original function call ho raha hai</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Function chalne ke baad ka kaam!"</span>)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary">return</span> wrapper<br><br>
+
+                    <span class="text-secondary"># Decorator ka use karna</span><br>
+                    <span class="text-warning">@my_decorator</span><br>
+                    <span class="text-primary">def</span> <span class="text-info">say_hello</span>():<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-info">print</span>(<span class="text-success">"Hello, Duniya!"</span>)<br><br>
+
+                    say_hello()<br>
+                    <span class="text-secondary"># Output:</span><br>
+                    <span class="text-secondary"># Function chalne se pehle ka kaam!</span><br>
+                    <span class="text-secondary"># Hello, Duniya!</span><br>
+                    <span class="text-secondary"># Function chalne ke baad ka kaam!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

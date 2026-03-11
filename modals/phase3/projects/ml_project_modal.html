@@ -1,0 +1,73 @@
+<div class="modal fade" id="mlProjectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-bottom border-danger bg-light">
+                <h5 class="modal-title text-dark fw-bold"><i class="fa-solid fa-brain text-danger"></i> ML House Price Predictor</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-dark p-4">
+                <h4 class="text-primary fw-bold mb-3">Project Overview</h4>
+                <p>Is project me hum Scikit-Learn library se ek AI (Artificial Intelligence) Model train karenge. Hum pehle ek Excel/CSV file banayenge jisme purane gharon ka data (Size aur Price) hoga. Hamara AI is file ko padhega, uska pattern seekhega, aur fir naye gharon ka daam khud predict karega!</p>
+                
+                <h5 class="text-danger fw-bold mt-4">1. Folder Structure:</h5>
+                <div class="bg-light p-3 rounded border border-secondary font-monospace text-dark mb-4" style="font-size: 0.9rem;">
+                    /my_ml_project<br>
+                    &nbsp;&nbsp;├── housing_data.csv (Dataset)<br>
+                    &nbsp;&nbsp;└── predict.py (Python Code)
+                </div>
+
+                <h5 class="text-danger fw-bold">2. Dataset (<code>housing_data.csv</code>):</h5>
+                <p class="text-muted">Is data ko copy karke ek nayi file <code>housing_data.csv</code> me paste karein:</p>
+                <div class="bg-light p-3 rounded border border-secondary font-monospace text-dark mb-4" style="font-size: 0.9rem;">
+                    SquareFeet,Bedrooms,Price<br>
+                    800,2,3000000<br>
+                    1000,2,4000000<br>
+                    1200,3,5000000<br>
+                    1500,3,6000000<br>
+                    2000,4,8000000<br>
+                    2500,4,10000000
+                </div>
+
+                <h5 class="text-danger fw-bold">3. Python Code (<code>predict.py</code>):</h5>
+                <div class="bg-dark p-3 rounded border border-secondary font-monospace text-light mb-4" style="font-size: 0.9rem; overflow-x: auto;">
+                    <span class="text-primary">import</span> pandas <span class="text-primary">as</span> pd<br>
+                    <span class="text-primary">from</span> sklearn.linear_model <span class="text-primary">import</span> LinearRegression<br><br>
+
+                    <span class="text-info">print</span>(<span class="text-success">"AI Model Training Start..."</span>)<br><br>
+
+                    <span class="text-secondary"># 1. Dataset Read Karna</span><br>
+                    df = pd.<span class="text-info">read_csv</span>(<span class="text-success">'housing_data.csv'</span>)<br><br>
+
+                    <span class="text-secondary"># Features (Input) - Jispar daam depend karta hai</span><br>
+                    X = df[[<span class="text-success">'SquareFeet'</span>, <span class="text-success">'Bedrooms'</span>]] <br>
+                    <span class="text-secondary"># Target (Output) - Jo predict karna hai</span><br>
+                    y = df[<span class="text-success">'Price'</span>]                    <br><br>
+
+                    <span class="text-secondary"># 2. Model Banana aur Train karna</span><br>
+                    model = <span class="text-info">LinearRegression</span>()<br>
+                    model.<span class="text-info">fit</span>(X, y) <span class="text-secondary"># Is step me AI data ka pattern seekh raha hai</span><br>
+                    <span class="text-info">print</span>(<span class="text-success">"Model Trained Successfully!\n"</span>)<br><br>
+
+                    <span class="text-secondary"># 3. User se Input Lena</span><br>
+                    user_sqft = <span class="text-info">int</span>(<span class="text-info">input</span>(<span class="text-success">"Naye ghar ka area (SquareFeet) daalein: "</span>))<br>
+                    user_beds = <span class="text-info">int</span>(<span class="text-info">input</span>(<span class="text-success">"Kitne Bedrooms chahiye?: "</span>))<br><br>
+
+                    <span class="text-secondary"># 4. Naya Prediction Karna</span><br>
+                    <span class="text-secondary"># Pandas dataframe banakar input dena padta hai</span><br>
+                    new_house = pd.<span class="text-info">DataFrame</span>([[user_sqft, user_beds]], columns=[<span class="text-success">'SquareFeet'</span>, <span class="text-success">'Bedrooms'</span>])<br>
+                    predicted_price = model.<span class="text-info">predict</span>(new_house)<br><br>
+
+                    <span class="text-info">print</span>(<span class="text-success">f"\n=> AI Prediction: Aapke ghar ka daam lagbhag ₹{predicted_price[0]:,.2f} hoga!"</span>)
+                </div>
+
+                <h5 class="text-danger fw-bold">4. How to Run?</h5>
+                <ol class="text-dark">
+                    <li>Terminal me chalayein: <code>pip install pandas scikit-learn</code></li>
+                    <li>CSV aur Python file dono ek hi folder me save karein.</li>
+                    <li>Terminal me chalayein: <code>python predict.py</code></li>
+                    <li>Area aur bedrooms daaliye, aur dekhiye AI kaise khud price calculate karke batata hai!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
